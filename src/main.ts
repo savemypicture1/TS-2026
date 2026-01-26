@@ -1,5 +1,5 @@
 class School {
-  directions: any[] = [];
+  directions: string[] = [];
 
   addDirection(direction: string): void {
     this.directions.push(direction);
@@ -7,7 +7,7 @@ class School {
 }
 
 class Direction {
-  levels: any[] = [];
+  levels: Level[] = [];
   private _name: string;
 
   constructor(name: string) {
@@ -18,13 +18,13 @@ class Direction {
     return this._name;
   }
 
-  addLevel(level: any): void {
+  addLevel(level: Level): void {
     this.levels.push(level);
   }
 }
 
 class Level {
-  groups: any[] = [];
+  groups: Group[] = [];
   private _name: string;
   private _program: string;
 
@@ -41,7 +41,7 @@ class Level {
     return this._program;
   }
 
-  addGroup(group: any): void {
+  addGroup(group: Group): void {
     this.groups.push(group);
   }
 }
@@ -49,22 +49,22 @@ class Level {
 class Group {
   directionName: string;
   levelName: string;
-  private _students: any[] = [];
+  private _students: Student[] = [];
 
   constructor(directionName: string, levelName: string) {
     this.directionName = directionName;
     this.levelName = levelName;
   }
 
-  get students(): any[] {
+  get students(): Student[] {
     return this._students;
   }
 
-  addStudent(student: any): void {
+  addStudent(student: Student): void {
     this._students.push(student);
   }
 
-  showPerformance(): any[] {
+  showPerformance(): Student[] {
     const sortedStudents = this.students.toSorted(
       (a, b) => b.getPerformanceRating() - a.getPerformanceRating(),
     );
