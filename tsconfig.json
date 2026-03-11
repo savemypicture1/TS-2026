@@ -5,6 +5,7 @@
     "moduleResolution": "NodeNext",
     "rootDir": "src",
     "outDir": "dist",
+    "experimentalDecorators": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "strict": true
